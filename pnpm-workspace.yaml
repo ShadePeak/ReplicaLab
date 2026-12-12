@@ -2,6 +2,9 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
-# GHSA-g3hv-75wg-m249. Remove once the lint toolchain requires a patched version.
+# Lint-toolchain advisories GHSA-c859-jr93-m5j4, GHSA-3924-r96c-gp9w
+# and GHSA-w3gc-668g-rf8f.
+# Remove each override once upstream requires the patched version.
 overrides:
-  'minimatch@>=7.0.0 <11.0.1': 11.0.1
+  'minimatch@>=7.0.0 <11.0.10': 11.0.10
+  'cross-spawn@>=7.0.0 <7.1.1': 7.1.1
