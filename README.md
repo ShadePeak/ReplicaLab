@@ -4,7 +4,7 @@
 
 ReplicaLab is a distributed key-value synchronisation engine and interactive playground for exploring offline-first data, network failures and deterministic conflict resolution. Three independent replicas exchange real operations through a seeded network simulator; the interface exposes the resulting state, history and delivery events.
 
-![Three replicas resolving concurrent writes, with the losing operation explained](docs/images/playground-desktop.jpg)
+![ReplicaLab's three-replica playground in Shadepeak's charcoal, paper and lilac palette](docs/images/playground-desktop.jpg)
 
 **[Open the live demo](https://shadepeak.github.io/ReplicaLab/)** - Milestones 0-5 are complete, with passing hosted CI and a verified GitHub Pages demo. [v0.1.0](https://github.com/ShadePeak/ReplicaLab/releases/tag/v0.1.0) is the first GitHub release; packages remain private and unpublished to npm. [Release guide](docs/releasing.md) | [Playground guide](docs/playground.md) | [Architecture](docs/architecture.md)
 

@@ -25,9 +25,12 @@ export function App({
           Replica<span>Lab</span>
           <span className="version-tag">PLAYGROUND</span>
         </div>
-        <a href="#guide">
-          How it works <span aria-hidden="true">↗</span>
-        </a>
+        <nav className="studio-navigation" aria-label="Studio and playground">
+          <a href="https://shadepeak.co.uk/">Shadepeak studio</a>
+          <a href="#guide">
+            How it works <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
       </header>
       <main id="workspace">
         <div className="page-heading">
