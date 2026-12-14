@@ -67,7 +67,7 @@ test('an offline UI edit stays local and converges after reconnecting and advanc
   const user = userEvent.setup();
   render(<App />);
   await user.click(
-    screen.getByRole('button', { name: 'Disconnect replica C' }),
+    screen.getByRole('button', { name: 'Online — Disconnect replica C' }),
   );
   await user.type(
     screen.getByLabelText('Value for replica C'),
@@ -81,7 +81,9 @@ test('an offline UI edit stays local and converges after reconnecting and advanc
     within(c).getByText('Offline draft', { selector: 'span' }).textContent,
   ).toBe('Offline draft');
   expect(screen.getByText('Replicas diverged')).toBeDefined();
-  await user.click(screen.getByRole('button', { name: 'Reconnect replica C' }));
+  await user.click(
+    screen.getByRole('button', { name: 'Offline — Reconnect replica C' }),
+  );
   for (let i = 0; i < 5; i++)
     await user.click(screen.getByRole('button', { name: '+100 ms' }));
   expect(within(a).getByText('Offline draft').textContent).toBe(

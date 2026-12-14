@@ -36,6 +36,44 @@ test.beforeEach(async ({ page }) => {
   await saved(page);
 });
 
+test('link and replica controls name the current state and action across keyboard changes', async ({
+  page,
+}) => {
+  for (const [from, to] of [
+    ['A', 'B'],
+    ['A', 'C'],
+    ['B', 'C'],
+  ]) {
+    const pair = from + ' to ' + to;
+    const connected = page.getByRole('button', {
+      name: pair + ' Connected — Partition link',
+      exact: true,
+    });
+    await connected.press('Space');
+    const partitioned = page.getByRole('button', {
+      name: pair + ' Partitioned — Restore link',
+      exact: true,
+    });
+    await expect(partitioned).toBeFocused();
+    await partitioned.press('Enter');
+    await expect(connected).toBeFocused();
+  }
+  for (const id of ['A', 'B', 'C']) {
+    const online = page.getByRole('button', {
+      name: 'Online — Disconnect replica ' + id,
+      exact: true,
+    });
+    await online.press('Enter');
+    const offline = page.getByRole('button', {
+      name: 'Offline — Reconnect replica ' + id,
+      exact: true,
+    });
+    await expect(offline).toBeFocused();
+    await offline.press('Space');
+    await expect(online).toBeFocused();
+  }
+});
+
 test('offline edits stay local even while simulated time advances', async ({
   page,
 }) => {

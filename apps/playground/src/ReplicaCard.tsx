@@ -35,7 +35,6 @@ export function ReplicaCard({
         </div>
         <button
           className={`connection ${replica.connected ? 'online' : 'offline'}`}
-          aria-label={`${replica.connected ? 'Disconnect' : 'Reconnect'} replica ${label}`}
           onClick={() =>
             perform((lab) =>
               lab.simulation.setConnected(id, !replica.connected),
@@ -43,7 +42,10 @@ export function ReplicaCard({
           }
         >
           <span aria-hidden="true">●</span>{' '}
-          {replica.connected ? 'Online' : 'Offline'}
+          {replica.connected ? 'Online' : 'Offline'}{' '}
+          <span className="sr-only">
+            {replica.connected ? '— Disconnect' : '— Reconnect'} replica {label}
+          </span>
         </button>
       </header>
       <div className="replica-metrics">

@@ -103,7 +103,6 @@ export function NetworkPanel({ lab }: { lab: LabActions }) {
           <button
             key={`${link.from}:${link.to}`}
             className={`link-button ${link.open ? '' : 'broken'}`}
-            aria-label={`${link.open ? 'Partition' : 'Restore'} link ${link.from.toUpperCase()}–${link.to.toUpperCase()}`}
             onClick={() =>
               perform((session) =>
                 session.simulation.setLink(link.from, link.to, !link.open),
@@ -112,9 +111,14 @@ export function NetworkPanel({ lab }: { lab: LabActions }) {
           >
             <span>
               {link.from.toUpperCase()} <span aria-hidden="true">↔</span>{' '}
-              {link.to.toUpperCase()}
+              <span className="sr-only">to</span> {link.to.toUpperCase()}
+            </span>{' '}
+            <span>
+              {link.open ? 'Connected' : 'Partitioned'}{' '}
+              <span className="sr-only">
+                {link.open ? '— Partition link' : '— Restore link'}
+              </span>
             </span>
-            <span>{link.open ? 'Connected' : 'Partitioned'}</span>
           </button>
         ))}
       </div>

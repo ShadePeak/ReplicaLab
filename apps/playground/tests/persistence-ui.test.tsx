@@ -33,7 +33,7 @@ test('a stale-tab conflict disables writes and cannot force a retry over newer s
   render(<PersistentPlayground openStore={async () => store} />);
   await screen.findByText(/Saved to this browser/);
   await user.click(
-    screen.getByRole('button', { name: 'Disconnect replica A' }),
+    screen.getByRole('button', { name: 'Online — Disconnect replica A' }),
   );
   expect((await screen.findByRole('alert')).textContent).toContain(
     'Another tab',
@@ -82,7 +82,7 @@ test('StrictMode startup loads before editing and a remount restores offline wri
   expect(screen.queryByRole('button', { name: /Save on C/ })).toBeNull();
   await screen.findByText(/Saved to this browser/);
   await user.click(
-    screen.getByRole('button', { name: 'Disconnect replica C' }),
+    screen.getByRole('button', { name: 'Online — Disconnect replica C' }),
   );
   await user.type(
     screen.getByLabelText('Value for replica C'),
@@ -94,7 +94,7 @@ test('StrictMode startup loads before editing and a remount restores offline wri
   render(<PersistentPlayground openStore={openStore} />);
   await screen.findByText(/Saved replicas restored/);
   expect(
-    screen.getByRole('button', { name: 'Reconnect replica C' }),
+    screen.getByRole('button', { name: 'Offline — Reconnect replica C' }),
   ).toBeDefined();
   const c = screen.getByRole('region', { name: 'Replica C' });
   expect(within(c).getByText('Durable offline draft')).toBeDefined();
